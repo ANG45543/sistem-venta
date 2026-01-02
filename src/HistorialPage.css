@@ -1,0 +1,216 @@
+/* ================== ROOT ================== */
+.historial-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  color: #e5e7eb;
+}
+
+/* ================== TITULOS ================== */
+.page-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ================== LAYOUT ================== */
+.historial-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1.6fr;
+  gap: 1.5rem;
+}
+
+/* ================== CONTENEDOR IZQUIERDO (RENOMBRADO) ================== */
+.historial-ventas-epic {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(18px);
+  border-radius: 18px;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  padding: 1.5rem;
+}
+
+/* ================== INPUTS ================== */
+.input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  background: rgba(15, 23, 42, 0.7);
+  color: #e5e7eb;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+.input::placeholder {
+  color: #9ca3af;
+}
+
+.input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.35);
+}
+
+/* ================== FILTROS ================== */
+.filters-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.filters-box label {
+  font-size: 0.75rem;
+  color: #c7d2fe;
+  margin-bottom: 0.2rem;
+  display: block;
+}
+
+.filters-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* ================== BOTONES ================== */
+button {
+  font-family: inherit;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Base */
+.btn-primary,
+.btn-secondary,
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+/* Principal */
+.btn-primary {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.5);
+}
+
+/* Secundario */
+.btn-secondary {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  background: rgba(139, 92, 246, 0.15);
+  color: #c4b5fd;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+}
+
+.btn-secondary:hover {
+  background: rgba(139, 92, 246, 0.3);
+  color: #fff;
+}
+
+/* Small */
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  background: rgba(15, 23, 42, 0.9);
+  color: #c4b5fd;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.btn-sm:hover {
+  background: rgba(139, 92, 246, 0.25);
+  color: #fff;
+}
+
+/* ================== RESUMEN ================== */
+.summary-card {
+  background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+  border-radius: 18px;
+  padding: 1.2rem 1.4rem;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.summary-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+/* ================== TABLA ================== */
+.table-wrapper {
+  background: rgba(15, 23, 42, 0.65);
+  border-radius: 18px;
+  padding: 1rem;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table thead {
+  background: rgba(139, 92, 246, 0.15);
+}
+
+.table th,
+.table td {
+  padding: 0.7rem;
+  text-align: left;
+}
+
+.table tbody tr:hover {
+  background: rgba(139, 92, 246, 0.1);
+}
+
+/* ================== TICKET ================== */
+.historial-ticket {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(20px);
+  border-radius: 18px;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  padding: 1.5rem;
+}
+
+/* ================== RESPONSIVE ================== */
+@media (max-width: 900px) {
+  .historial-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filters-box {
+    grid-template-columns: 1fr;
+  }
+
+  .filters-actions {
+    flex-direction: column;
+  }
+
+  .summary-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}

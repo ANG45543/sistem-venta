@@ -1,0 +1,359 @@
+/* ===== Paleta específica de Ventalove - NUEVA ===== */
+
+:root {
+  /* Fondos oscuros con toque moderno */
+  --ventalove-bg: #0a0e1a;
+  --ventalove-card: rgba(15, 23, 42, 0.85);
+  --ventalove-border: rgba(34, 197, 94, 0.15);
+
+  /* Verde vibrante para éxito y ventas */
+  --ventalove-primary: #0d9619;              /* verde esmeralda */
+  --ventalove-primary-light: #00c507;
+  --ventalove-primary-dark: #059669;
+  --ventalove-primary-soft: rgba(16, 185, 129, 0.12);
+  --ventalove-primary-glow: rgba(213, 22, 12, 0.35);
+
+  /* Turquesa/cyan como acento complementario */
+  --ventalove-accent: #00e10b;               /* cyan brillante */
+  --ventalove-accent-soft: rgba(6, 181, 212, 0.758);
+  
+  /* Textos y neutrales */
+  --ventalove-text: #f1f5f9;
+  --ventalove-text-secondary: #cbd5e1;
+  --ventalove-muted: #94a3b8;
+  
+  /* Estados */
+  --ventalove-danger: #ef4444;
+  --ventalove-warning: #f59e0b;
+}
+
+/* ===== Layout Ventalove ===== */
+
+.ventalove-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  color: var(--ventalove-text);
+  padding: 1rem;
+}
+
+/* ===== Fila de input + botón Agregar ===== */
+
+.ventalove-header-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ventalove-header-row .input {
+  flex: 1;
+  background: linear-gradient(
+    145deg,
+    rgba(15, 23, 42, 0.95),
+    rgba(30, 41, 59, 0.85)
+  );
+  border: 1.5px solid var(--ventalove-border);
+  border-radius: 12px;
+  padding: 0.875rem 1.25rem;
+  color: var(--ventalove-text);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.ventalove-header-row .input::placeholder {
+  color: var(--ventalove-muted);
+}
+
+.ventalove-header-row .input:focus {
+  outline: none;
+  border-color: var(--ventalove-accent);
+  box-shadow: 0 0 0 3px var(--ventalove-accent-soft),
+              0 4px 12px rgba(6, 182, 212, 0.2);
+  background: rgba(15, 23, 42, 1);
+}
+
+/* Botón Agregar */
+
+.ventalove-btn-agregar {
+  padding: 0.875rem 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: linear-gradient(
+    135deg,
+    var(--ventalove-accent) 0%,
+    #0891b2 100%
+  );
+  border: 1.5px solid rgb(20, 208, 51);
+  border-radius: 12px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.25);
+}
+
+.ventalove-btn-agregar:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    #0891b2 0%,
+    #0e7490 100%
+  );
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+}
+
+.ventalove-btn-agregar:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.ventalove-btn-agregar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== Mensaje ===== */
+
+.ventalove-msg {
+  font-size: 0.95rem;
+  color: var(--ventalove-text-secondary);
+  padding: 0.75rem 1rem;
+  background: rgba(34, 197, 94, 0.08);
+  border-left: 3px solid var(--ventalove-primary);
+  border-radius: 8px;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ===== Tabla del carrito ===== */
+
+.ventalove-table-wrapper {
+  background: var(--ventalove-card);
+  border: 1.5px solid var(--ventalove-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.ventalove-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ventalove-table thead {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.15),
+    rgba(6, 182, 212, 0.1)
+  );
+}
+
+.ventalove-table th {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ventalove-primary-light);
+  border-bottom: 1.5px solid var(--ventalove-border);
+}
+
+.ventalove-table td {
+  padding: 1rem 1.25rem;
+  color: var(--ventalove-text-secondary);
+  border-bottom: 1px solid rgba(34, 197, 94, 0.08);
+}
+
+.ventalove-table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.ventalove-table tbody tr:hover {
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.ventalove-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Input cantidad */
+
+.ventalove-input-cantidad {
+  max-width: 80px;
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1.5px solid rgba(16, 185, 129, 0.2);
+  border-radius: 8px;
+  color: var(--ventalove-text);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.ventalove-input-cantidad:focus {
+  outline: none;
+  border-color: var(--ventalove-primary);
+  box-shadow: 0 0 0 2px var(--ventalove-primary-soft);
+}
+
+/* ===== Footer ===== */
+
+.ventalove-footer-row {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Total */
+
+.ventalove-total {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.978),
+    rgba(255, 255, 255, 0.95)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 30px var(--ventalove-primary-glow);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+/* Acciones */
+
+.ventalove-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+/* Botón cancelar */
+
+.ventalove-btn-cancelar {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: transparent;
+  border: 1.5px solid rgba(237, 82, 15, 0.874);
+  border-radius: 12px;
+  color: var(--ventalove-muted);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ventalove-btn-cancelar:hover:not(:disabled) {
+  background: linear-gradient(
+    to bottom,
+    rgba(233, 53, 3, 0.978),
+    rgba(255, 140, 0, 0.95)
+  );
+  border-color: var(--ventalove-muted);
+  color: var(--ventalove-text-secondary);
+  transform: translateY(-1px);
+}
+
+.ventalove-btn-cancelar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Botón confirmar */
+
+.ventalove-confirmar-btn {
+  padding: 1rem 2.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  background: linear-gradient(
+    135deg,
+    var(--ventalove-primary) 0%,
+    var(--ventalove-primary-dark) 100%
+  );
+  border: 1.5px solid var(--ventalove-primary-light);
+  border-radius: 12px;
+  color: #ffffff;
+  min-width: 200px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px var(--ventalove-primary-glow),
+              0 0 40px rgba(16, 185, 129, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.ventalove-confirmar-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.ventalove-confirmar-btn:hover:not(:disabled)::before {
+  width: 300px;
+  height: 300px;
+}
+
+.ventalove-confirmar-btn:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    var(--ventalove-primary-light) 0%,
+    var(--ventalove-primary) 100%
+  );
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px var(--ventalove-primary-glow),
+              0 0 60px rgba(16, 185, 129, 0.3);
+}
+
+.ventalove-confirmar-btn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.ventalove-confirmar-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 640px) {
+  .ventalove-container { padding: 0.75rem; }
+  .ventalove-header-row { flex-direction: column; }
+  .ventalove-btn-agregar { width: 100%; }
+  .ventalove-total { font-size: 1.75rem; text-align: center; }
+  .ventalove-actions { flex-direction: column-reverse; align-items: stretch; }
+  .ventalove-confirmar-btn,
+  .ventalove-btn-cancelar { width: 100%; }
+  .ventalove-table th,
+  .ventalove-table td {
+    padding: 0.75rem 0.875rem;
+    font-size: 0.875rem;
+  }
+}

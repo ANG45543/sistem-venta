@@ -1,0 +1,180 @@
+/* ====== Página ====== */
+.productos-page {
+  padding: 32px;
+  color: #E6E6FF;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ====== Card principal ====== */
+.productos-container {
+  background: rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,.25);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+
+/* ====== Header tabla ====== */
+.tabla-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* 🔹 Buscar + Botón en la misma fila */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 🔍 Input búsqueda */
+.search-input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(120,130,255,.35);
+  background: rgba(20,22,45,.75);
+  color: #E4E8FF;
+  width: 240px;
+}
+
+.search-input::placeholder {
+  color: #A7B0D8;
+}
+
+/* ✨ Botón Nuevo Producto */
+.btn-primary {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.45);
+  background: linear-gradient(135deg,#ffb9f4,#caa8ff,#9fb8ff);
+  color: #2b2b40;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .25s;
+}
+
+/* ====== Tabla ====== */
+.tabla-scroll-container {
+  max-height: 440px;
+  overflow-y: auto;
+  border-radius: 14px;
+}
+
+.productos-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.productos-tabla th {
+  background: linear-gradient(135deg,#6a5cff,#9a73ff);
+  color: white;
+  padding: 10px 6px;
+}
+
+.productos-tabla td {
+  padding: 10px 6px;
+  color: #2c2c3c;
+}
+
+/* ====== Botones acción ====== */
+.acciones-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-editar {
+  background: #3b82f6;
+  color: white;
+  border-radius: 10px;
+  padding: 6px 10px;
+  border: none;
+}
+
+.btn-eliminar {
+  background: #ef4444;
+  color: white;
+  border-radius: 10px;
+  padding: 6px 10px;
+  border: none;
+}
+
+/* ====== 💥 MODAL REAL SOBRE LA TABLA ====== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,10,20,.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;   /* 👈 clave */
+}
+
+/* Caja del modal */
+.modal-content {
+  background: #1f2140;
+  border-radius: 18px;
+  width: 560px;
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.25);
+  box-shadow: 0 18px 60px rgba(0,0,0,.55);
+}
+
+/* Header del modal */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+/* Botón cerrar */
+.modal-close {
+  background: transparent;
+  color: #fff;
+  font-size: 26px;
+  border: none;
+  cursor: pointer;
+}
+
+/* ====== Formulario ====== */
+.productos-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(130,140,255,.35);
+  background: rgba(25,27,55,.85);
+  color: #E6E9FF;
+}
+
+/* Botones del modal */
+.form-buttons {
+  grid-column: 1 / 3;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.btn-secondary {
+  background: #394264;
+  color: white;
+  border-radius: 10px;
+  padding: 8px 12px;
+  border: none;
+}
